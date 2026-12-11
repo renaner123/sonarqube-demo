@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   mysql:
     image: mysql:8
@@ -31,6 +29,20 @@ services:
     networks:
       - sonar-net
 
+  sonarqube-plugin:
+    image: mc1arke/sonarqube-with-community-branch-plugin:26.6.0.123539-community
+    container_name: sonarqube-plugin
+    ports:
+      - "9001:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonarqube_plugin_data:/opt/sonarqube/data
+      - sonarqube_plugin_logs:/opt/sonarqube/logs
+      - sonarqube_plugin_extensions:/opt/sonarqube/extensions
+    networks:
+      - sonar-net
+
   sonar-scanner:
     image: sonarsource/sonar-scanner-cli:latest
     container_name: sonar-scanner
@@ -51,6 +63,9 @@ volumes:
   sonarqube_data:
   sonarqube_logs:
   sonarqube_extensions:
+  sonarqube_plugin_data:
+  sonarqube_plugin_logs:
+  sonarqube_plugin_extensions:
 
 networks:
   sonar-net:
